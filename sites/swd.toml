@@ -1,0 +1,18 @@
+# BITS Student Welfare Division: ASP.NET WebForms, see bits/kinds/webforms.py
+name  = "swd"
+title = "BITS SWD (hostel, mess, dues, certificates, scholarships)"
+kind  = "webforms"
+base  = "https://swd.bits-pilani.ac.in"
+hosts = ["swd.bits-pilani.ac.in"]
+cookie_domain = "swd.bits-pilani.ac.in"
+
+# Username, password and a captcha: always typed by the user in the sign-in window.
+login = "/Login.aspx"
+silent_login = false
+
+# Parts repeated on every page. Left out of the text; their links still work.
+furniture = ["#header", "#navcontainer", "#footer", ".brand-top", ".heading", ".footer", "#offcanvasExample", "marquee"]
+
+# Buttons here often act at once (some add a fee to the mess bill), so every
+# button is held back unless it is listed here as only showing something.
+safe = ["GENERAL", "ADDRESS", "ACADEMICS", "PERSONAL", "Deposits", "Arrears", "Back"]

@@ -1,0 +1,31 @@
+# BITS ERP: Oracle PeopleSoft. Every button is a form post, see bits/kinds/peoplesoft.py
+name  = "erp"
+title = "BITS ERP (student information system)"
+kind  = "peoplesoft"
+base  = "https://sis.erp.bits-pilani.ac.in"
+hosts = ["sis.erp.bits-pilani.ac.in"]
+cookie_domain = "erp.bits-pilani.ac.in"
+
+# Sign-in is Google SSO. After the first sign-in the browser profile can renew
+# the session on its own, without a window.
+login = "/psc/sisprd/EMPLOYEE/SA/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL"
+silent_login = true
+
+# The "Search | Plan | Enroll" bar repeated on self-service pages. Left out of the
+# text; its links still work.
+furniture = [
+  "div[id*='DERIVED_SSTSNAV_SSTS_']", "div[id*='DERIVED_SSTSNAV_GO']", "div[id*='DERIVED_SSTSNAV_CAMPUS_ID']",
+  "div[id*='DERIVED_SSTSNAV_PERSON_NAME']", "div[id*='DERIVED_SSTSNAV_SSS_FOOTER']",
+]
+
+# Links that only lead to a page although their label sounds like an action.
+# Matched against the label, or the name PeopleSoft uses (see: bits look forms).
+safe = [
+  "DERIVED_SSS_SCR_SSS_LINK_ANCHOR\\d+",  # Search, Plan, Enroll on Student Center
+  "Proceed to Step \\d of \\d",             # only leads to the review page before Finish Enrolling
+]
+
+[peoplesoft]
+site   = "sisprd"
+portal = "EMPLOYEE/SA"
+home   = "NUI_FRAMEWORK.PT_LANDINGPAGE.GBL"

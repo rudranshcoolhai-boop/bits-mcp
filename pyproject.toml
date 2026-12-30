@@ -1,0 +1,29 @@
+[project]
+name = "bits-mcp"
+version = "0.1.0"
+description = "BITS Pilani's ERP and SWD sites as an MCP server and a terminal command: any page as short text, any button in one call."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.4",
+    "httpx2>=2.18",
+    "lxml>=6",
+    "cssselect>=1.2",
+    "selectolax>=0.3",
+]
+
+[project.scripts]
+bits = "bits.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bits"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
